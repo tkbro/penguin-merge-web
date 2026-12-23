@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b467f">
+  <meta name="description" content="펭귄을 합치고 바람을 막아 마지막 눈보라까지 살아남는 턴제 퍼즐">
+  <title>펭귄 허들링 · Penguin Huddle</title>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #0b467f; color: white; font-family: system-ui, sans-serif;
+      overflow: hidden; overscroll-behavior: none; touch-action: none }
+    canvas { display: block; outline: none }
+    #status { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center;
+      background: radial-gradient(ellipse at 50% 35%, #1a98c6, #0b467f 75%); text-align: center }
+    img { width: min(38vw, 34vh, 176px); filter: drop-shadow(0 7px 0 #052e6733) }
+    h1 { margin: 2vh 0 3vh; font-size: clamp(24px, 5vmin, 32px); letter-spacing: -.04em;
+      text-shadow: 0 3px #133366 }
+    progress { width: min(65vw, 300px); height: 16px; accent-color: #ffda60 }
+    p { margin: 12px 24px; max-width: 23em; font-size: 15px; word-break: keep-all }
+    a { color: #ffeb8a; padding: 12px; font-weight: bold }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="펭귄 허들링 게임판"></canvas>
+  <div id="status" role="status">
+    <img src="index.icon.png" alt="">
+    <h1>펭귄 허들링</h1>
+    <progress aria-label="게임 불러오기"></progress>
+    <p id="message">게임을 불러오고 있어요</p>
+    <a href="./" hidden>다시 시도</a>
+    <noscript>게임을 실행하려면 자바스크립트를 켜 주세요.</noscript>
+  </div>
+  <script src="index.js"></script>
+  <script>
+    const loading = document.getElementById('status')
+    const bar = document.querySelector('progress')
+    const message = document.getElementById('message')
+
+    async function start() {
+      if (typeof Engine === 'undefined') throw Error('Engine script unavailable')
+      if (Engine.getMissingFeatures({ threads: false }).length) {
+        message.textContent = 'WebGL 2와 WebAssembly를 지원하는 최신 브라우저로 열어 주세요.'
+        bar.hidden = true
+        return
+      }
+      const engine = new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15399904,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]})
+      await engine.startGame({
+        onProgress(loaded, total) {
+          if (!total) return
+          bar.max = total
+          bar.value = loaded
+          message.textContent = loaded < total
+            ? '게임을 불러오고 있어요  ' + Math.floor(loaded * 100 / total) + '%'
+            : '게임판을 준비하고 있어요'
+        }
+      })
+      loading.remove()
+    }
+
+    start().catch(error => {
+      console.error(error)
+      bar.hidden = true
+      message.textContent = '게임을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.'
+      loading.querySelector('a').hidden = false
+    })
+  </script>
+</body>
+</html>
+
