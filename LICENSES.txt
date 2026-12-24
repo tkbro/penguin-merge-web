@@ -1,9 +1,10 @@
-Penguin Huddle / 펭귄 허들링, version 1.3.0
+Penguin Huddle / 펭귄 허들링, version 1.5.0
 
 Original project assets
 The penguins, clothing, ice, scenery, interface artwork and lettering are made
 for this game using the vector paths and procedural illustrations in tools/art.
-The title uses Jua. The score and sound effects are original compositions and
+The winter penguins and ice are original Blender models rendered offline
+by tools/art/winter. The score and sound effects are original compositions and
 syntheses from tools/art/soundtrack.py. These are generated offline. No external
 art pack, recorded sample or image model is used. The rendering and synthesis
 tools are development dependencies and are not part of the runtime.
@@ -13,8 +14,11 @@ Jua Regular, Copyright 2018 The Jua Project Authors.
 https://github.com/google/fonts/tree/main/ofl/jua
 Lilita One Regular, Copyright (c) 2011 Juan Montoreano, with Reserved Font Name Lilita.
 https://github.com/google/fonts/tree/main/ofl/lilitaone
-Both unmodified font files are distributed under the SIL Open Font License 1.1.
-Full license texts are included at fonts/Jua-OFL.txt and fonts/LilitaOne-OFL.txt.
+Pretendard Bold 1.3.9, Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard.
+https://github.com/orioncactus/pretendard/releases/tag/v1.3.9
+All unmodified font files are distributed under the SIL Open Font License 1.1.
+Full license texts are included at fonts/Jua-OFL.txt, fonts/LilitaOne-OFL.txt
+and fonts/Pretendard-OFL.txt.
 
 Engine
 Godot Engine 4.3 stable (https://godotengine.org/license/)

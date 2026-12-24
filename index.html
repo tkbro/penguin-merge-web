@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b467f">
+  <meta name="theme-color" content="#fff3de">
   <meta name="description" content="펭귄을 합치고 바람을 막아 마지막 눈보라까지 살아남는 턴제 퍼즐">
   <title>펭귄 허들링 · Penguin Huddle</title>
   <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -11,17 +11,18 @@
 
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; background: #0b467f; color: white; font-family: system-ui, sans-serif;
+    body { margin: 0; background: #fff3de; color: #283e4c; font-family: system-ui, sans-serif;
       overflow: hidden; overscroll-behavior: none; touch-action: none }
-    canvas { display: block; outline: none }
+    /* Keep the previous frame from widening the mobile viewport on rotation. */
+    canvas { display: block; outline: none; max-width: 100vw; max-height: 100vh; max-height: 100dvh }
     #status { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center;
-      background: radial-gradient(ellipse at 50% 35%, #1a98c6, #0b467f 75%); text-align: center }
-    img { width: min(38vw, 34vh, 176px); filter: drop-shadow(0 7px 0 #052e6733) }
+      background: linear-gradient(#fff8e9, #ffeace 33%, #c6e3e5 54%, #70afc4); text-align: center }
+    img { width: min(38vw, 34vh, 176px); filter: drop-shadow(0 10px 14px #25435322) }
     h1 { margin: 2vh 0 3vh; font-size: clamp(24px, 5vmin, 32px); letter-spacing: -.04em;
-      text-shadow: 0 3px #133366 }
-    progress { width: min(65vw, 300px); height: 16px; accent-color: #ffda60 }
+      font-weight: 750 }
+    progress { width: min(65vw, 300px); height: 12px; accent-color: #d76a3f }
     p { margin: 12px 24px; max-width: 23em; font-size: 15px; word-break: keep-all }
-    a { color: #ffeb8a; padding: 12px; font-weight: bold }
+    a { color: #214858; padding: 12px; font-weight: bold }
   </style>
 </head>
 <body>
@@ -47,7 +48,7 @@
         bar.hidden = true
         return
       }
-      const engine = new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15825600,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]})
+      const engine = new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19013904,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]})
       await engine.startGame({
         onProgress(loaded, total) {
           if (!total) return
