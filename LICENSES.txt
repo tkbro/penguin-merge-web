@@ -1,13 +1,20 @@
-Penguin Huddle / 펭귄 허들링, version 1.5.0
+Penguin Huddle / 펭귄 허들링, version 1.5.3
 
-Original project assets
-The penguins, clothing, ice, scenery, interface artwork and lettering are made
-for this game using the vector paths and procedural illustrations in tools/art.
-The winter penguins and ice are original Blender models rendered offline
-by tools/art/winter. The score and sound effects are original compositions and
-syntheses from tools/art/soundtrack.py. These are generated offline. No external
-art pack, recorded sample or image model is used. The rendering and synthesis
-tools are development dependencies and are not part of the runtime.
+Original and AI-assisted project assets
+The classic penguins, ice, scenery and interface artwork are made for this
+game using the vector paths and procedural illustrations in tools/art.
+The winter penguins are AI-assisted 2D art, based on project references made
+with Nano Banana 3 and edited using GPT Image 2.6 Sunburst via OpenRouter,
+then locally retouched and fitted by tools/art/winter/retouch/reshape.py.
+The source inputs, model identifiers and edit prompts are recorded in
+tools/art/winter/retouch/manifest.json. The winter ice is an original
+Blender model rendered offline by tools/art/winter. The score and sound
+effects are original compositions and syntheses from tools/art/soundtrack.py.
+The wind curls use locally edited vector paths, a reused Nano Banana cream
+material, and the Claude-assisted offline Blender pipeline recorded in
+tools/art/winter/wind-study/curl. The two runtime textures are exported by
+export_game.py; the game reuses its original wind-flight animation.
+These tools are development dependencies and are not part of the runtime.
 
 Fonts
 Jua Regular, Copyright 2018 The Jua Project Authors.
