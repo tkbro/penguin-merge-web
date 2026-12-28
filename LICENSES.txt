@@ -8,10 +8,11 @@ The source inputs, model identifiers and edit prompts are recorded in
 tools/art/winter/retouch/manifest.json. The winter ice is an original
 Blender model rendered offline by tools/art/winter. The score and sound
 effects are original compositions and syntheses from tools/art/soundtrack.py.
-The wind curls use locally edited vector paths, a reused Nano Banana cream
-material, and the Claude-assisted offline Blender pipeline recorded in
-tools/art/winter/wind-study/curl. The two runtime textures are exported by
-export_game.py; the game reuses its original wind-flight animation.
+The snow and wind are generated from local Canvas2D paths and an earlier
+Claude-assisted motion study. Frame and source details are recorded in
+tools/art/winter/wind-study/snow. The blue-grey digits for initial and
+remaining wind strength are rendered offline from Pretendard Bold by
+tools/art/winter/wind-study/snow/bake_digits.py.
 These tools are development dependencies and are not part of the runtime.
 
 Fonts
