@@ -1,8 +1,6 @@
 Penguin Huddle / 펭귄 허들링, version 1.5.3
 
 Original and AI-assisted project assets
-The classic penguins, ice, scenery and interface artwork are made for this
-game using the vector paths and procedural illustrations in tools/art.
 The winter penguins are AI-assisted 2D art, based on project references made
 with Nano Banana 3 and edited using GPT Image 2.6 Sunburst via OpenRouter,
 then locally retouched and fitted by tools/art/winter/retouch/reshape.py.
@@ -17,15 +15,10 @@ export_game.py; the game reuses its original wind-flight animation.
 These tools are development dependencies and are not part of the runtime.
 
 Fonts
-Jua Regular, Copyright 2018 The Jua Project Authors.
-https://github.com/google/fonts/tree/main/ofl/jua
-Lilita One Regular, Copyright (c) 2011 Juan Montoreano, with Reserved Font Name Lilita.
-https://github.com/google/fonts/tree/main/ofl/lilitaone
 Pretendard Bold 1.3.9, Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard.
 https://github.com/orioncactus/pretendard/releases/tag/v1.3.9
-All unmodified font files are distributed under the SIL Open Font License 1.1.
-Full license texts are included at fonts/Jua-OFL.txt, fonts/LilitaOne-OFL.txt
-and fonts/Pretendard-OFL.txt.
+The unmodified font is distributed under the SIL Open Font License 1.1.
+The full license text is included at fonts/Pretendard-OFL.txt.
 
 Engine
 Godot Engine 4.3 stable (https://godotengine.org/license/)
