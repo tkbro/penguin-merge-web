@@ -48,7 +48,13 @@
         bar.hidden = true
         return
       }
-      const engine = new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9358288,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]})
+      const config = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9358416,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]}
+      const pack = config.executable + '.pck'
+      // tools/web/build.sh stamps the pack digest. Editor exports fall back to size.
+      const packVersion = '040c8f3d85f6a77e' || config.fileSizes[pack]
+      config.mainPack = pack + '?v=' + packVersion
+      config.fileSizes[config.mainPack] = config.fileSizes[pack]
+      const engine = new Engine(config)
       await engine.startGame({
         onProgress(loaded, total) {
           if (!total) return
