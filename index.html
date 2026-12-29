@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff3de">
-  <meta name="description" content="펭귄을 합치고 바람을 막아 마지막 눈보라까지 살아남는 턴제 퍼즐">
-  <title>펭귄 허들링 · Penguin Huddle</title>
+  <meta name="description" content="바깥 펭귄을 밀어 아기들을 모두 안쪽에 품어 주세요.">
+  <title>꼬옥, 허들링 · Penguin Hug</title>
   <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -26,10 +26,10 @@
   </style>
 </head>
 <body>
-  <canvas id="canvas" tabindex="0" aria-label="펭귄 허들링 게임판"></canvas>
+  <canvas id="canvas" tabindex="0" aria-label="꼬옥, 허들링 게임판"></canvas>
   <div id="status" role="status">
     <img src="index.icon.png" alt="">
-    <h1>펭귄 허들링</h1>
+    <h1>꼬옥, 허들링</h1>
     <progress aria-label="게임 불러오기"></progress>
     <p id="message">게임을 불러오고 있어요</p>
     <a href="./" hidden>다시 시도</a>
@@ -48,10 +48,10 @@
         bar.hidden = true
         return
       }
-      const config = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9383504,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]}
+      const config = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8599920,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]}
       const pack = config.executable + '.pck'
       // tools/web/build.sh stamps the pack digest. Editor exports fall back to size.
-      const packVersion = '74179a2670da9607' || config.fileSizes[pack]
+      const packVersion = 'dd917ceb6b4ad210' || config.fileSizes[pack]
       config.mainPack = pack + '?v=' + packVersion
       config.fileSizes[config.mainPack] = config.fileSizes[pack]
       const engine = new Engine(config)
