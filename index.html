@@ -48,10 +48,10 @@
         bar.hidden = true
         return
       }
-      const config = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9383664,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]}
+      const config = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9383504,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]}
       const pack = config.executable + '.pck'
       // tools/web/build.sh stamps the pack digest. Editor exports fall back to size.
-      const packVersion = '3f7884132a7d26dc' || config.fileSizes[pack]
+      const packVersion = '74179a2670da9607' || config.fileSizes[pack]
       config.mainPack = pack + '?v=' + packVersion
       config.fileSizes[config.mainPack] = config.fileSizes[pack]
       const engine = new Engine(config)
